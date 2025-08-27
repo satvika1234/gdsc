@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiritual Reflection - Welcome</title>
+    <style>
+        body {
+            font-family: Garamond, serif;
+            line-height: 1.6;
+            color: #e6f7ff;
+            background: #1a1a2e;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .ribbon {
+            background: linear-gradient(90deg, #fca510 0%, #16213e 100%);
+            color: #e6f7ff;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 12px rgba(22,33,62,0.15);
+        }
+        .ribbon-logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #16213e;
+            background: #fca510;
+            border-radius: 10px;
+            padding: 8px 18px;
+            margin-right: 32px;
+            text-decoration: none;
+        }
+        .ribbon-nav {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+        .ribbon-nav a {
+            color: #e6f7ff;
+            text-decoration: none;
+            font-size: 1.07rem;
+            font-weight: 600;
+            padding: 6px 18px;
+            border-radius: 20px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .ribbon-nav a:hover,
+        .ribbon-nav a.active {
+            background: #e6f7ff;
+            color: #16213e;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #16213e;
+            box-shadow: 0 10px 30px rgba(22, 33, 62, 0.2);
+            border-radius: 15px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e6f7ff;
+            padding-bottom: 1rem;
+        }
+
+        h1 {
+            color: #fca510;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        p.intro {
+            font-size: 1.1rem;
+            color: #e6f7ff;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: #e6f7ff;
+            color: #16213e;
+            border-radius: 10px;
+            font-size: 1.3rem;
+        }
+
+        .username {
+            font-weight: bold;
+            color: #fca510;
+            font-size: 1.5rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #fca510 0%, #e6f7ff 100%);
+            color: #16213e;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto 0;
+            width: 200px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #fca510 0%, #1a1a2e 100%);
+            color: #e6f7ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(252, 165, 16, 0.2);
+        }
+
+        header::after {
+            content: "☸";
+            display: block;
+            text-align: center;
+            font-size: 2rem;
+            color: #fca510;
+            margin-top: 1rem;
+            opacity: 0.7;
+        }
+        @media (max-width: 900px) {
+            .container { max-width: 99vw; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1rem 0.2rem; }
+            h1 { font-size: 1.3rem; }
+            button { width: 100%; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="ribbon">
+        <a href="main.html" class="ribbon-logo">SoulScape</a>
+        <nav class="ribbon-nav">
+            <a href="bookretreat.html">Book Retreat</a>
+            <a href="selfreflect.html" class="active">Self Reflect</a>
+            <a href="soulLibrary.html">Soul Library</a>
+            <a href="store.html">Store</a>
+            <a href="volunteer.html">Volunteer</a>
+            <a href="review.html">Review</a>
+            <a href="founder.html">Founders</a>
+<a href="journal.html">Journal</a>
+        </nav>
+    </div>
+    <div class="container" id="welcome-page">
+        <header>
+            <h1>Spiritual Reflection Assessment</h1>
+            <p class="intro">Take a moment to reflect on your spiritual journey and discover insights about yourself.</p>
+        </header>
+
+        <div class="welcome-message">
+            Welcome <span class="username" id="user-name">Friend</span>!
+        </div>
+        
+        <p class="intro">
+            In the following pages, you'll be asked to reflect on your spiritual journey through a series of thoughtful questions. 
+            This assessment will help you gain insight into your spiritual connection and self-awareness, 
+            providing guidance for your continued growth.
+        </p>
+        
+        <p class="intro">
+            Let's get to know more about your spiritual journey. Take your time with each question, 
+            reflecting honestly on your experiences and feelings.
+        </p>
+
+        <button onclick="startAssessment()">Begin Your Journey</button>
+    </div>
+
+    <script>
+        window.onload = function() {
+
+            const userName = sessionStorage.getItem('userName');
+            if (userName) {
+                document.getElementById('user-name').textContent = userName;
+            }
+        }
+        function startAssessment() {
+            window.location.href = 'p1.html';
+        }
+    </script>
+</body>
+</html>
